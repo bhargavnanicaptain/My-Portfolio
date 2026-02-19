@@ -1,197 +1,249 @@
-import React from "react";
-import { Link } from "react-router-dom";
+// Contact.js
+import React, { useRef } from "react";
+import emailjs from "emailjs-com";
+import InstagramIcon from "@mui/icons-material/Instagram";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import TelegramIcon from "@mui/icons-material/Telegram";
 
-function Home() {
+function Contact() {
+  const form = useRef();
+
+  const sendEmail = (e) => {
+    e.preventDefault();
+
+    emailjs
+      .sendForm(
+        "service_d3q1s7v", // Service ID
+        "template_yf2qcph", // Template ID
+        form.current,
+        "DXwopCaIr_rZjjfm3" // Public Key
+      )
+      .then(
+        (result) => {
+          console.log(result.text);
+          alert("Message Sent Successfully ✅");
+        },
+        (error) => {
+          console.log(error.text);
+          alert("Failed to Send ❌ Try again.");
+        }
+      );
+  };
+
   return (
-    <div className="home">
+    <div>
       <style>
         {`
-          * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-          }
-
-          .home {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 1rem;
-
-            /* Background Image placed on the wrapper */
-            background-image: url("/home-bg.png");
-            background-size: cover; 
-            background-position: center;
-            background-repeat: no-repeat;
-            border:0px;
-            border-radius:25px;
-          }
-
-          /* --- THE GLASS CONTAINER STYLE --- */
-          .glass-container {
-            /* 1. Semi-transparent white background (adjust 0.25 for opacity) */
-            background: rgba(255, 255, 255, 0.25);
-            
-            /* 2. The Blur Effect */
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-
-            /* 3. Glass Borders and Shadow */
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 25px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-            
-            /* Layout */
-            padding: 3rem;
-            max-width: 900px;
-            width: 100%;
-            text-align: center;
-            animation: slideIn 1s ease forwards;
-          }
-
-          .hero {
-            position: relative;
-            z-index: 1;
-          }
-
-          .wave-button {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto 1rem auto;
-            animation: fadeInProfile 1.5s ease forwards;
-          }
-
-          .profile-image {
-            width: 220px;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid #00c4ff;
-            box-shadow: 0 0 25px rgba(0, 196, 255, 0.5);
-            transition: transform 0.4s ease;
-            background: white;
-          }
-
-          .profile-image:hover {
-            transform: scale(1.05) rotate(2deg);
-          }
-
-          h1.glow {
-            font-size: 2.5rem;
-            color: #0a192f;
-            /* Added a text shadow to make it readable on glass */
-            text-shadow: 0 2px 5px rgba(255,255,255, 0.5); 
-            animation: glow 2s ease-in-out infinite alternate;
-            margin-top: 1rem;
-          }
-
-          .fade-in {
-            opacity: 0;
-            animation: fadeIn 2s ease 0.5s forwards;
-            font-size: 1.2rem;
-            color: #0a192f;
-            font-weight: 600; /* Made slightly bolder for glass */
-            margin-top: 0.5rem;
-          }
-
-          .logo {
-            height: 24px;
-            margin-left: 8px;
-            vertical-align: middle;
-            border-radius: 4px;
-            display: inline-block;
-            box-shadow: 0 0 6px rgba(0, 196, 255, 0.3);
-            opacity: 0;
-            transform: scale(0.95);
-            animation: logoFadeIn 1.5s ease forwards;
-          }
-
           /* Animations */
-          @keyframes fadeInProfile {
-            from { opacity: 0; transform: scale(0.9) translateY(10px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
+          @keyframes slideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+          }
+          @keyframes zoomPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
           }
 
-          @keyframes slideIn {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
+          /* Container */
+          .contact-container {
+            font-family: Arial, sans-serif;
+            padding: 40px;
+            background-color: #f9f9f9;
+            min-height: 100vh;
           }
 
-          @keyframes glow {
-            from { text-shadow: 0 0 10px #00c4ff; }
-            to { text-shadow: 0 0 25px #00f0ff; }
+          /* Headings */
+          .contact-heading {
+            font-size: 30px;
+            text-align: center;
+            color: #222;
+            font-weight: bold;
+            margin-bottom: 15px;
+          }
+          .contact-subheading {
+            text-align: center;
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 30px;
           }
 
-          @keyframes fadeIn {
-            to { opacity: 1; }
+          /* Form */
+          form {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+            animation: slideUp 0.8s ease-out forwards;
+          }
+          input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+          }
+          button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4cafef;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+          }
+          button:hover { background-color: #3b8fd6; }
+
+          /* Resume Section */
+          .resume-section {
+            text-align: center;
+            margin-top: 40px;
+            animation: slideUp 0.8s ease-out forwards;
+          }
+          .resume-heading {
+            font-size: 22px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 15px;
+          }
+          .resume-btn {
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #4cafef, #3b8fd6);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+          }
+          .resume-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
           }
 
-          @keyframes logoFadeIn {
-            to { opacity: 1; transform: scale(1); }
+          /* Social Icons */
+          .social-icons {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            gap: 15px;
           }
+          .social-icons a {
+            font-size: 28px;
+            animation: zoomPulse 1.5s infinite ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, color 0.3s ease;
+          }
+          .instagram { color: #E4405F; }
+          .linkedin { color: #0A66C2; }
+          .github { color: #181717; }
+          .whatsapp { color: #25D366; }
+          .telegram { color: #0088CC; }
+          .social-icons a:hover { transform: scale(1.3); }
 
-          /* Responsive */
-          @media (max-width: 768px) {
-            .glass-container {
-                padding: 1.5rem; /* Less padding on mobile */
-            }
-            .profile-image {
-              width: 170px;
-              height: 170px;
-            }
-            h1.glow {
-              font-size: 1.8rem;
-            }
-            .fade-in {
-              font-size: 1rem;
-            }
+          /* Map Section */
+          .map-section {
+            margin-top: 50px;
+            text-align: center;
+            animation: slideUp 0.8s ease-out forwards;
+          }
+          .map-heading {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #222;
+          }
+          .map-container {
+            max-width: 800px;
+            margin: auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0px 6px 20px rgba(0,0,0,0.15);
+          }
+          iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
           }
         `}
       </style>
 
-      {/* Glass Container Wraps the Hero Section */}
-      <div className="glass-container">
-        <div className="hero">
-          <div className="wave-button">
-            
-              <a 
-    href="https://www.linkedin.com/in/vtbhargav-tech/" 
-    target="_blank" 
-    rel="noopener noreferrer"
-  >
-    <img
-      src="/Profile.jpg"
-      alt="V.T. Bhargav"
-      className="profile-image"
-    />
-    </a>
-            
+      <div className="contact-container">
+        {/* New Heading */}
+        <h2 className="contact-heading">Let's Connect & Collaborate</h2>
+        <p className="contact-subheading">
+          Have an idea, project, or opportunity? Drop me a message below 👇
+        </p>
+
+        {/* Contact Form */}
+        <form ref={form} onSubmit={sendEmail} className="contact-form">
+          <input type="text" name="user_name" placeholder="Your Name" required />
+          <input type="email" name="user_email" placeholder="Your Email" required />
+          <textarea name="message" placeholder="Your Message" required />
+          <button type="submit">Send Message</button>
+        </form>
+
+        {/* Resume Section */}
+        <div className="resume-section">
+          <h3 className="resume-heading">Download Resume</h3>
+          <p>See what I bring to the table.</p>
+          <a href="/V.T.Bhargav_Resume.pdf" download>
+            <button className="resume-btn">📄 Download Resume</button>
+          </a>
+        </div>
+
+        {/* Social Icons */}
+        <div className="social-icons">
+          <a href="https://www.instagram.com/accounts/login/?next=%2Fnani_captainbhargav%2F&source=omni_redirect"
+             target="_blank" rel="noreferrer" className="instagram">
+            <InstagramIcon />
+          </a>
+          <a href="https://linkedin.com/in/vtbhargav-tech" target="_blank" rel="noreferrer" className="linkedin">
+            <LinkedInIcon />
+          </a>
+          <a href="https://github.com/bhargavnanicaptain" target="_blank" rel="noreferrer" className="github">
+            <GitHubIcon />
+          </a>
+          <a href="https://api.whatsapp.com/send/?phone=918074588232&text&type=phone_number&app_absent=0"
+             target="_blank" rel="noreferrer" className="whatsapp">
+            <WhatsAppIcon />
+          </a>
+          <a href="https://t.me/BHARGAVNANI" target="_blank" rel="noreferrer" className="telegram">
+            <TelegramIcon />
+          </a>
+        </div>
+
+        {/* Map Section */}
+        <div className="map-section">
+          <h3 className="map-heading">📍 Find Me Here</h3>
+          <div className="map-container">
+            {/* ✅ FIX: Added title prop to iframe */}
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2265.7042217616904!2d80.17039957844985!3d17.245687306011142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a3459e43e637bf3%3A0x56d80e365c999b55!2sRaja%20Rajeshwari%20Ammavari%20Temple!5e0!3m2!1sen!2sin!4v1755580445289!5m2!1sen!2sin"
+              width="600"
+              height="450"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="My Location - Raja Rajeshwari Ammavari Temple"
+            ></iframe>
           </div>
-
-          <h1 className="glow">Hi, I'm V.T. BHARGAV</h1>
-
-          <p className="fade-in">
-            Cloud Explorer • Frontend Developer • RPA Engineer • Java Developer
-          </p>
-
-          <p className="fade-in">
-            Working as Digital Associate Engineer in RPA domain at Sonata Software
-            <a
-              href="https://www.sonata-software.com/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img src="/Sonata.jpg" className="logo" alt="Sonata Software" />
-            </a>
-          </p>
         </div>
       </div>
     </div>
   );
 }
 
-export default Home;
+export default Contact;

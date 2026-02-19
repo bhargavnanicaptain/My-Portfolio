@@ -433,12 +433,13 @@ function About(){
             </style>
             <div className="hero">
         <div className="wave-button">
-          <img src="/Profile.jpg" className="Profile"/>
+          {/* ✅ FIX 1: Added alt prop to Profile image */}
+          <img src="/Profile.jpg" className="Profile" alt="V.T. Bhargav Profile" />
         </div>
         <h1 className="intro">V.T. BHARGAV</h1>
         <p className="subtitle">- Engineer by craft, innovator by heart.</p>
         </div>
-        <h4 className="about">I’m V.T. Bhargav — a frontend and Java developer with a strong focus on automation and cloud technologies. I enjoy creating modern web experiences using React and Java, and I actively work with RPA tools to streamline processes. I’m also exploring AWS to build efficient, scalable systems in the cloud.</h4>
+        <h4 className="about">I'm V.T. Bhargav — a frontend and Java developer with a strong focus on automation and cloud technologies. I enjoy creating modern web experiences using React and Java, and I actively work with RPA tools to streamline processes. I'm also exploring AWS to build efficient, scalable systems in the cloud.</h4>
 
         <section className="about-section">
   <h2>Professional Experience</h2>
@@ -447,7 +448,7 @@ function About(){
     <img src="/Sonata.jpg" className="image1" alt="Sonata Logo" />
   </h3>
   <p>
-    I'm currently working as a <strong>Digital Associate Engineer</strong> at <strong>Sonata Software</strong>, with a focus on <strong>Robotic Process Automation (RPA)</strong>. Over the past year, I’ve been part of the <strong>Wellpath Project</strong>, contributing to the development of scalable automation solutions for healthcare workflows.
+    I'm currently working as a <strong>Digital Associate Engineer</strong> at <strong>Sonata Software</strong>, with a focus on <strong>Robotic Process Automation (RPA)</strong>. Over the past year, I've been part of the <strong>Wellpath Project</strong>, contributing to the development of scalable automation solutions for healthcare workflows.
   </p>
   <p>
     My work includes designing, implementing, and optimizing automation processes using:
@@ -466,7 +467,8 @@ function About(){
 
         <section className="about-section">
         <h2>Education</h2>
-        <h3 className="main">B.Tech - August, 2019 to July, 2023  <img src="/Siddhartha.jpg" className="image"/></h3>
+        {/* ✅ FIX 2: Added alt prop to Siddhartha college image */}
+        <h3 className="main">B.Tech - August, 2019 to July, 2023  <img src="/Siddhartha.jpg" className="image" alt="Siddhartha Institute of Engineering and Technology" /></h3>
         <p>
         I completed my Bachelor's degree in, Electronics and Communication Engineering from Siddhartha Institute of Engineering and Technology, where I developed a strong foundation in software development, object-oriented programming, and system design.
         </p>
@@ -487,7 +489,7 @@ function About(){
             <h2 className="certification-title">My Certifications </h2>
              <div className="card-grid">
               <div class="card" >
-  <img src="/Go_Intermediate.png" class="card-img-top" alt="..." />
+  <img src="/Go_Intermediate.png" class="card-img-top" alt="Go Intermediate Certificate" />
   <div class="card-body">
     <h5 class="card-title">Go (Intermediate)</h5>
     <p class="card-text">Certified by HackerRank</p>
@@ -495,7 +497,7 @@ function About(){
   </div>
 </div>
             <div class="card" >
-  <img src="/Software.png" class="card-img-top" alt="..." />
+  <img src="/Software.png" class="card-img-top" alt="Software Engineering Certificate" />
   <div class="card-body">
     <h5 class="card-title">Software Engineering</h5>
     <p class="card-text">Certified by HackerRank</p>
@@ -503,7 +505,7 @@ function About(){
   </div>
 </div>
 <div class="card" >
-  <img src="/SQL.png" class="card-img-top" alt="..." />
+  <img src="/SQL.png" class="card-img-top" alt="SQL Basics Certificate" />
   <div class="card-body">
     <h5 class="card-title">SQL Basics</h5>
     <p class="card-text">Certified by HackerRank</p>
@@ -511,7 +513,7 @@ function About(){
   </div>
 </div>
 <div class="card" >
-  <img src="/Responsive.png" class="card-img-top" alt="..." />
+  <img src="/Responsive.png" class="card-img-top" alt="Responsive Web Design Certificate" />
   <div class="card-body">
     <h5 class="card-title">Responsive Web Design</h5>
     <p class="card-text">Certified by FreeCodeCamp</p>
@@ -519,7 +521,7 @@ function About(){
   </div>
 </div>
 <div class="card" >
-  <img src="/Go.png" class="card-img-top" alt="..." />
+  <img src="/Go.png" class="card-img-top" alt="Go Basics Certificate" />
   <div class="card-body">
     <h5 class="card-title">Go Basics</h5>
     <p class="card-text">Certified by HackerRank</p>
@@ -527,7 +529,7 @@ function About(){
   </div>
 </div>
 <div class="card" >
-  <img src="/JS.png" class="card-img-top" alt="..." />
+  <img src="/JS.png" class="card-img-top" alt="JavaScript for Beginners Certificate" />
   <div class="card-body">
     <h5 class="card-title">Java Script for Beginners</h5>
     <p class="card-text">Certified by Simplilearn</p>
@@ -539,7 +541,7 @@ function About(){
 <section className="blogs-section">
   <h2 className="blogs-title"> My Blogs </h2>
                 <div class="card" >
-  <img src="/Hanuman.png" class="card-img-top" alt="..." />
+  <img src="/Hanuman.png" class="card-img-top" alt="Blog - The Eternal Devotee: Lessons from Lord Hanuman" />
   <div class="card-body">
     <h5 class="card-title">The Eternal Devotee:</h5>
     <p class="card-text">Lessons from Lord Hanuman</p>
@@ -549,7 +551,7 @@ function About(){
 </section>
         <section className="contact-section">
   <p className="contact-text">
-   Let’s sync up 🤝 — great ideas 💡 start with the right interaction 🔗
+   Let's sync up 🤝 — great ideas 💡 start with the right interaction 🔗
   </p>
   <div className="contact-button">
     <Link to="/contact">
